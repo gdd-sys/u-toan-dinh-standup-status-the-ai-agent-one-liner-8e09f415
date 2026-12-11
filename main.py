@@ -22,6 +22,10 @@ OUTPUT = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
 def main() -> None:
     if not ENTRY.strip():
         raise SystemExit("entry is blank")
+    if "\n" in ENTRY.strip():
+        raise SystemExit("entry must be a single line")
+    if len(ENTRY) > 160:
+        raise SystemExit(f"entry is {len(ENTRY)} characters, over the 160 limit")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(ENTRY, encoding="utf-8")
     # Read back and verify: a silent partial write must fail loudly rather
